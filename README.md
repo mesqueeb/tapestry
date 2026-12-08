@@ -55,7 +55,15 @@ Requirements: macOS 15 or later on Apple silicon and the Xcode Command Line Tool
 open build/Tapestry.app
 ```
 
-macOS ties the Accessibility permission to the app's signature. `build.sh` signs with a code signing certificate named "Tapestry Local Signing" if your keychain has one, so the permission survives rebuilds. Without it the build is ad-hoc signed, and after each rebuild you need to remove Tapestry from System Settings > Privacy & Security > Accessibility and add it again.
+macOS ties the Accessibility permission to the app's signature. `build.sh` signs with a code signing certificate named "Tapestry Local Signing" if your keychain has one, so the permission survives rebuilds. Without it the build is ad-hoc signed, and after each rebuild you need to remove Tapestry from System Settings > Privacy & Security > Accessibility and add it again. Set `TAPESTRY_SIGN_IDENTITY` to sign with a certificate of your own instead.
+
+To build, install to /Applications, and relaunch in one step:
+
+```sh
+./install-local.sh
+```
+
+It signs with the first "Apple Development" certificate in your keychain when there is one.
 
 To redraw the icon: `swift scripts/render-icon.swift`. To redraw the README banner: `scripts/render-banner.sh` (needs Google Chrome).
 

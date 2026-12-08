@@ -18,9 +18,12 @@ xcrun swiftc -O -sdk "$sdk" -parse-as-library -swift-version 6 -target arm64-app
 # Accessibility permission is tied to the signature. An ad-hoc signature changes on every build, so
 # macOS forgets the permission. The Developer ID matches release builds, so both share one grant.
 # Without it, a local certificate named "Tapestry Local Signing" keeps the signature stable.
-identity=-
+# TAPESTRY_SIGN_IDENTITY overrides the lookup, for signing with your own certificate.
+identity="${TAPESTRY_SIGN_IDENTITY:--}"
 identities="$(security find-identity -p codesigning)"
-if grep -q '"Developer ID Application: HMDFV Inc. (8Z6WRF99H5)"' <<<"$identities"; then
+if [[ -n "${TAPESTRY_SIGN_IDENTITY:-}" ]]; then
+    :
+elif grep -q '"Developer ID Application: HMDFV Inc. (8Z6WRF99H5)"' <<<"$identities"; then
     identity="Developer ID Application: HMDFV Inc. (8Z6WRF99H5)"
 elif grep -q '"Tapestry Local Signing"' <<<"$identities"; then
     identity="Tapestry Local Signing"
